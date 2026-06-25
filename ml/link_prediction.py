@@ -49,7 +49,7 @@ THERAPEUTIC_EDGE_TYPES = {
 
 def load_embeddings():
     """Load Node2Vec embeddings trained on train edges only."""
-    path = DATA_DIR / "train_embeddings.npz"
+    path = DATA_DIR / "node2vec" / "train_embeddings.npz"
     data = np.load(path)
     node_ids = data["node_ids"]
     embeddings = data["embeddings"]
@@ -502,7 +502,7 @@ def score_all_unknown_pairs(best_result, emb_map, meta, drugs, diseases,
 
 def save_predictions_tsv(predictions, meta):
     """Save predictions to TSV."""
-    out_path = DATA_DIR / "predictions.tsv"
+    out_path = DATA_DIR / "node2vec" / "predictions.tsv"
     with open(out_path, "w", newline="") as f:
         writer = csv.writer(f, delimiter="\t")
         writer.writerow(["rank", "drug_int_id", "drug_name", "disease_int_id",
@@ -537,7 +537,7 @@ def save_evaluation_report(results, n_drugs, n_diseases, n_train_pos,
         if "ranking" in r:
             report["decoders"][r["name"]]["ranking"] = r["ranking"]
 
-    out_path = DATA_DIR / "evaluation_report.json"
+    out_path = DATA_DIR / "node2vec" / "evaluation_report.json"
     with open(out_path, "w") as f:
         json.dump(report, f, indent=2)
     log.info(f"Saved evaluation report to {out_path}")

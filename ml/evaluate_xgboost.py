@@ -34,8 +34,8 @@ from link_prediction import (
     build_dataset,
 )
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
-MODELS_DIR = Path(__file__).resolve().parent / "models"
+RESULTS_DIR = Path(__file__).resolve().parent / "data" / "node2vec" / "results"
+MODELS_DIR = Path(__file__).resolve().parent / "data" / "node2vec" / "models"
 
 
 def train_xgboost(X_train, y_train, X_val, y_val):
