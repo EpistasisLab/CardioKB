@@ -264,3 +264,6 @@ data/export/*
 
 # ML pipeline data (large embeddings, models, graph exports)
 ml/data/
+
+# Local Claude Code instructions (kept locally, not tracked)
+CLAUDE.md
